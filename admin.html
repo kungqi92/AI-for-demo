@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UBTI 数据后台</title>
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --paper: #fffdfa;
+      --ink: #182235;
+      --muted: #667085;
+      --line: #e3dbcf;
+      --blue: #1f6feb;
+      --cyan: #25c6da;
+      --pink: #d85b9f;
+      --orange: #ff8a00;
+      --green: #43a047;
+      --red: #d84f42;
+      --radius: 8px;
+      --shadow: 0 18px 60px rgba(26, 24, 20, .08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background:
+        linear-gradient(rgba(26, 24, 20, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(26, 24, 20, .035) 1px, transparent 1px),
+        radial-gradient(circle at 8% 8%, rgba(255, 58, 166, .10), transparent 26rem),
+        radial-gradient(circle at 92% 12%, rgba(37, 198, 218, .12), transparent 24rem),
+        var(--bg);
+      background-size: 24px 24px, 24px 24px, auto, auto, auto;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      font-weight: 950;
+    }
+
+    .mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      color: white;
+      border-radius: 8px;
+      background: #111827;
+      box-shadow: 4px 4px 0 rgba(0,0,0,.14);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button, a.button {
+      display: inline-flex;
+      min-height: 38px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      color: var(--ink);
+      background: var(--paper);
+      font: inherit;
+      font-weight: 850;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    button.primary {
+      color: white;
+      border-color: #111827;
+      background: #111827;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 18px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 250, .9);
+      box-shadow: var(--shadow);
+    }
+
+    .intro {
+      padding: 28px;
+    }
+
+    .kicker {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 12px 0 10px;
+      font-family: ui-serif, Georgia, "Songti SC", serif;
+      font-size: clamp(36px, 5vw, 68px);
+      line-height: 1.02;
+    }
+
+    .intro p {
+      max-width: 720px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 16px;
+    }
+
+    .status {
+      display: grid;
+      align-content: center;
+      gap: 10px;
+      padding: 24px;
+      color: white;
+      background:
+        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px),
+        radial-gradient(circle at 80% 10%, rgba(216, 91, 159, .35), transparent 13rem),
+        #0b1020;
+      background-size: 16px 16px, 16px 16px, auto, auto;
+    }
+
+    .status b {
+      font-family: ui-serif, Georgia, serif;
+      font-size: 62px;
+      line-height: .95;
+    }
+
+    .status span { color: rgba(255,255,255,.68); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat {
+      padding: 18px;
+    }
+
+    .stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    .stat b {
+      display: block;
+      margin-top: 8px;
+      font-family: ui-serif, Georgia, serif;
+      font-size: 42px;
+      line-height: 1;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+      gap: 18px;
+    }
+
+    .section {
+      padding: 20px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+    }
+
+    .bars {
+      display: grid;
+      gap: 12px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 120px 1fr 44px;
+      gap: 12px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .track {
+      height: 12px;
+      border-radius: 999px;
+      background: #e9e1d5;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      padding: 7px 9px;
+      border-radius: 999px;
+      color: #0f172a;
+      background: #f3efe8;
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    .tag b {
+      color: var(--blue);
+      font-size: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 11px 8px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    td small {
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .empty {
+      padding: 34px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 920px) {
+      .hero, .grid, .stats { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 96px 1fr 38px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="mark">U</span><span>UBTI · 数据后台</span></div>
+      <div class="actions">
+        <a class="button" href="/student-growth-notion-demo.html">打开前台</a>
+        <button id="refreshBtn" type="button">刷新数据</button>
+        <button class="primary" id="exportBtn" type="button">导出 JSON</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="panel intro">
+        <div class="kicker">ADMIN DASHBOARD</div>
+        <h1>学生画像数据后台</h1>
+        <p>这里汇总所有通过本地服务提交的 UBTI 测试记录。重点看趋势：年级结构、时间风险、AI 适应、未来准备度、主标签和风险标签分布。</p>
+      </div>
+      <div class="panel status">
+        <span>累计完成</span>
+        <b id="totalBig">0</b>
+        <span>条记录已入库</span>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="panel stat"><span>时间高风险</span><b id="timeRisk">0%</b></div>
+      <div class="panel stat"><span>未来有底</span><b id="futureReady">0%</b></div>
+      <div class="panel stat"><span>AI 适应较好</span><b id="aiReady">0%</b></div>
+      <div class="panel stat"><span>平均时间黑洞</span><b id="timeHole">0h</b></div>
+    </section>
+
+    <section class="grid">
+      <div class="panel section">
+        <h2>年级分布</h2>
+        <div class="bars" id="gradeBars"></div>
+      </div>
+      <div class="panel section">
+        <h2>六维平均值</h2>
+        <div class="bars" id="dimensionBars"></div>
+      </div>
+      <div class="panel section">
+        <h2>主标签分布</h2>
+        <div class="tag-list" id="titleTags"></div>
+      </div>
+      <div class="panel section">
+        <h2>风险标签分布</h2>
+        <div class="tag-list" id="riskTags"></div>
+      </div>
+    </section>
+
+    <section class="panel section" style="margin-top:18px;">
+      <h2>最近记录</h2>
+      <div id="recordsTable"></div>
+    </section>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let latestRecords = [];
+
+    async function loadData() {
+      const res = await fetch("/api/records");
+      const data = await res.json();
+      latestRecords = data.records || [];
+      render(data.summary || {}, latestRecords);
+    }
+
+    function render(summary, records) {
+      $("totalBig").textContent = summary.total || 0;
+      $("timeRisk").textContent = `${summary.timeRiskPct || 0}%`;
+      $("futureReady").textContent = `${summary.futureReadyPct || 0}%`;
+      $("aiReady").textContent = `${summary.aiReadyPct || 0}%`;
+      $("timeHole").textContent = `${summary.averageTimeHole || 0}h`;
+      renderBars("gradeBars", (summary.gradeCounts || []).map(x => [`大${x.grade}`, x.count]), summary.total || 0);
+      renderBars("dimensionBars", Object.entries(summary.dimensionAverages || {}).map(([k, v]) => [dimensionName(k), v]), 100);
+      renderTags("titleTags", summary.titleCounts || []);
+      renderTags("riskTags", summary.riskCounts || []);
+      renderTable(records.slice(-30).reverse());
+    }
+
+    function renderBars(id, items, max) {
+      const safeMax = Math.max(1, max, ...items.map(([, value]) => value || 0));
+      $(id).innerHTML = items.map(([label, value]) => `
+        <div class="bar-row">
+          <span>${label}</span>
+          <div class="track"><div class="fill" style="width:${Math.round((value || 0) / safeMax * 100)}%"></div></div>
+          <b>${value || 0}</b>
+        </div>
+      `).join("") || `<div class="empty">暂无数据</div>`;
+    }
+
+    function renderTags(id, items) {
+      $(id).innerHTML = items.slice(0, 12).map(item => `<span class="tag">${item.label}<b>${item.count}</b></span>`).join("") || `<div class="empty">暂无数据</div>`;
+    }
+
+    function renderTable(records) {
+      if (!records.length) {
+        $("recordsTable").innerHTML = `<div class="empty">还没有用户记录。请从前台完成一次测试。</div>`;
+        return;
+      }
+      $("recordsTable").innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>时间</th>
+              <th>画像</th>
+              <th>年级/目标</th>
+              <th>分数</th>
+              <th>风险</th>
+              <th>时间黑洞</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${records.map(record => `
+              <tr>
+                <td><small>${formatTime(record.createdAt || record.serverReceivedAt)}</small></td>
+                <td><b>${record.title || "未知"}</b><br><small>${record.major || "unknown"}</small></td>
+                <td>大${record.grade || "?"}${record.semester === 1 ? "下" : "上"}<br><small>${record.goal || "unknown"}</small></td>
+                <td>${record.score || 0}<br><small>超过 ${record.percentile || 0}%</small></td>
+                <td><small>${(record.risks || []).join(" / ") || "暂无"}</small></td>
+                <td>${record.timeHoleHours || 0}h</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function dimensionName(key) {
+      return {
+        learning: "学习密度",
+        discipline: "时间自律",
+        assets: "打怪装备",
+        life: "生活系统",
+        ai: "AI 适应",
+        global: "出海准备"
+      }[key] || key;
+    }
+
+    function formatTime(value) {
+      if (!value) return "未知";
+      return new Date(value).toLocaleString("zh-CN", { hour12: false });
+    }
+
+    $("refreshBtn").addEventListener("click", loadData);
+    $("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(latestRecords, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `ubti-records-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    loadData().catch(error => {
+      $("recordsTable").innerHTML = `<div class="empty">后台接口连接失败：${error.message}</div>`;
+    });
+  </script>
+</body>
+</html>
